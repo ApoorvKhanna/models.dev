@@ -1,0 +1,33 @@
+# Sources (accessed 2026-12-22):
+# - https://docs.subq.ai/using-the-api/models/#subq-savant-15: the next version of SubQ Savant, status Early access,
+#   Chat Completions and Responses, text and image input, text output, 4M-token context, reasoning, files, images,
+#   function calling and structured outputs. Savant always reasons (low|high|max, default high, `none` returns 400)
+#   and always samples at temperature 1.
+# - https://docs.subq.ai/endpoints/chat-completions-api/#token-limits: input and output share the 4M window; with no
+#   max_tokens the response can use all remaining context, so output = context, as in subq-savant-1.4. top_p is
+#   accepted; no top_k.
+# - Modalities and 4,194,304-token context follow models/subquadratic/subq-savant-1.4.toml (same file support per
+#   https://docs.subq.ai/endpoints/files-api/#limits).
+# - Release date 2026-12-21, as listed by Vercel AI Gateway, OpenRouter and Kilo. No weights published; knowledge
+#   cutoff not stated.
+schema = 2
+name = "SubQ Savant 1.5"
+description = "Subquadratic's next long-context reasoning model, reading up to 4M tokens in one request, with tool calling, structured outputs, and image and PDF input"
+family = "subq-savant"
+open_weights = false
+release_date = "2026-12-21"
+
+[modalities]
+input = ["text", "image/png", "image/jpeg", "image/webp", "application/pdf"]
+output = ["text"]
+
+[capabilities]
+tools = { supported = true }
+reasoning = { supported = true }
+temperature = false
+top_p = true
+top_k = false
+
+[limit]
+context = 4_194_304
+output = 4_194_304

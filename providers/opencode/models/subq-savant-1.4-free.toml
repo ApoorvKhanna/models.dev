@@ -9,7 +9,7 @@ schema = 2
 base_model = "subquadratic/subq-savant-1.4"
 name = "SubQ Savant 1.4 Free"
 release_date = "2026-12-04"
-status = "beta"
+status = "deprecated"
 
 [capabilities]
 tools = { supported = true, choice = ["auto", "none"] }
